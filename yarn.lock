@@ -17520,7 +17520,7 @@ __metadata:
     history: 4.10.1
     hoist-non-react-statics: 3.3.2
     html-webpack-plugin: 5.5.0
-    http-proxy-middleware: 2.0.1
+    http-proxy-middleware: 2.0.11
     identity-obj-proxy: 3.0.0
     image-extensions: 1.1.0
     is-hotkey: 0.2.0
@@ -19425,6 +19425,24 @@ __metadata:
     is-plain-obj: ^3.0.0
     micromatch: ^4.0.2
   checksum: 0de65bc6644b6efae5d26cd3bec071ceaeb92f26856ffee5ecdde9c702ea1435936e7dfb09da2ac0883eada80fdc993e9925902fc10bf6625565d6365f8cb30f
+  languageName: node
+  linkType: hard
+
+"http-proxy-middleware@npm:2.0.11":
+  version: 2.0.11
+  resolution: "http-proxy-middleware@npm:2.0.11"
+  dependencies:
+    "@types/http-proxy": ^1.17.8
+    http-proxy: ^1.18.1
+    is-glob: ^4.0.1
+    is-plain-obj: ^3.0.0
+    micromatch: ^4.0.2
+  peerDependencies:
+    "@types/express": ^4.17.13
+  peerDependenciesMeta:
+    "@types/express":
+      optional: true
+  checksum: 3e83d1df7f64cba01d34ab59944d5d2e058b242f2d67dc864d9d4b4bbe25f52dd0bbb96e38e6e9c7bf15315fdfb0bed7f6c1ee7b89bbddb04d8e8026a67b0b98
   languageName: node
   linkType: hard
 
