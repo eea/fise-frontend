@@ -68,6 +68,7 @@
     "@plone-collective/volto-sentry": "2.0.0",
     "@plone-collective/volto-authomatic": "2.0.4",
     "@plone/scripts": "3.10.7",
+    "volto-subsites": "5.0.1",
     "d3-array": "^2.12.1",
     "react-colorscales": "github:eea/react-colorscales#1.0.2",
     "react-error-overlay": "6.0.9",

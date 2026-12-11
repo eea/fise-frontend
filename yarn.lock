@@ -34411,12 +34411,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"volto-subsites@github:collective/volto-subsites#e0973caa66a164635c4f0976b3f16e10b44d679f":
-  version: 4.0.2
-  resolution: "volto-subsites@https://github.com/collective/volto-subsites.git#commit=e0973caa66a164635c4f0976b3f16e10b44d679f"
+"volto-subsites@npm:5.0.1":
+  version: 5.0.1
+  resolution: "volto-subsites@npm:5.0.1"
   peerDependencies:
-    "@plone/volto": ">=16.0.0-alpha.38"
-  checksum: f2e058f2cf4912a431cc3b18d090d220e9fe982e3ae508c1203d9c8b1b3497bf686b72c5e4164245d6a1179d55b5a0af2a095b8329682657801f95d00cbb2853
+    react: ^18.2.0
+    react-dom: ^18.2.0
+  checksum: ed23b709644661b870c9b9b0a041d7321e9edcd923b1ac2ffe3bb7f1de53ce631efbc44594b96b7e1036dc0b3963a77cb90df615c4be53134fda27960ebd874e
   languageName: node
   linkType: hard
 
