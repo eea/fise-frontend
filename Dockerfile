@@ -1,41 +1,45 @@
-FROM node:22-slim
-
+FROM node:22-slim AS builder
 
 COPY . /app/
 WORKDIR /app/
 
-# Update apt packages
-RUN runDeps="openssl ca-certificates patch gosu git make tmux locales-all" \
+RUN buildDeps="ca-certificates patch git make" \
   && apt-get update \
-  && apt-get install -y --no-install-recommends $runDeps \
+  && apt-get install -y --no-install-recommends $buildDeps \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/* \
-  && npm install -g mrs-developer \
   && cp jsconfig.json.prod jsconfig.json \
   && mkdir -p /app/src/addons \
   && rm -rf /app/src/addons/* \
-  && find /app/ -not -user node -exec chown node {} \+ \
+  && find /app/ -not -user node -exec chown node:node {} \+ \
   && corepack enable
 
 USER node
 
 ARG MAX_OLD_SPACE_SIZE=16384
-ENV NODE_OPTIONS=--max_old_space_size=$MAX_OLD_SPACE_SIZE
 
-RUN rm -rf yarn.lock \
-  && yarn \
-  && yarn build \
-  && rm -rf /home/node/.yarn \
-  && rm -rf /home/node/.npm \
-  && rm -rf /app/.yarn/cache
+RUN NODE_OPTIONS=--max_old_space_size=$MAX_OLD_SPACE_SIZE yarn \
+  && NODE_OPTIONS=--max_old_space_size=$MAX_OLD_SPACE_SIZE yarn build
+
+FROM node:22-slim
+
+# Only Node itself is needed at runtime: drop the package managers so nothing
+# can install or download code inside the pod.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
+
+WORKDIR /app/
+
+# Owned by root, so the app cannot change its own code.
+COPY --from=builder /app/package.json /app/package.json
+COPY --from=builder /app/node_modules /app/node_modules
+COPY --from=builder /app/build /app/build
 
 ENV NODE_ENV=production
 
-USER root
+USER 1000:1000
 
-EXPOSE 3000 3001
+EXPOSE 3000
 
-ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["node", "build/server.js"]
-
-

@@ -1,0 +1,58 @@
+name: Build Docker Image (PR)
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - master
+    paths:
+      - Dockerfile
+      - package.json
+      - yarn.lock
+      - .dockerignore
+      - .github/workflows/build_docker_pr.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image without pushing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          load: true
+          tags: fise-frontend:pr-test
+
+      - name: Smoke-test non-root read-only runtime
+        run: |
+          CID=$(docker run -d --rm \
+            --read-only \
+            --tmpfs /tmp:uid=1000,gid=1000,mode=0775 \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --network none \
+            -e HOME=/tmp \
+            -e TMPDIR=/tmp \
+            fise-frontend:pr-test)
+          trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+          test "$(docker exec "$CID" id -u)" = 1000
+          for i in $(seq 1 30); do
+            if docker exec "$CID" node -e "fetch('http://127.0.0.1:3000/ok').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))" 2>/dev/null; then
+              echo "Runtime /ok check passed"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$CID" || true
+          exit 1
