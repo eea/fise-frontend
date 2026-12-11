@@ -5240,17 +5240,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@plone-collective/volto-authomatic@npm:3.1.1":
-  version: 3.1.1
-  resolution: "@plone-collective/volto-authomatic@npm:3.1.1"
+"@plone-collective/volto-authomatic@npm:2.0.4":
+  version: 2.0.4
+  resolution: "@plone-collective/volto-authomatic@npm:2.0.4"
   peerDependencies:
-    "@plone/components": ^3.0.0 || ^4.0.0
-    "@plone/registry": ^2.5.0 || ^3.0.0
-    react: ^18.2.0
-    react-dom: ^18.2.0
-    react-intl: "*"
-    semantic-ui-react: "*"
-  checksum: 49464c195824de274fa6d6dd79496a0e1a16b01fcfdd4a7d4ea5e25940673726ead5ce95548694f49443bb449c1c1a72227a395c6cfbb0f096ffd147d8368934
+    "@plone/volto": ">=13.8.0"
+  checksum: 8f5f9f88f7a26a6b512a3f7bbef7ef1d9e34f86a58e0317c2dc758b00d0e28504161ad340287bd43c48d9c31fd589db8853a605113055f703d9a64e4bfb9d889
   languageName: node
   linkType: hard
 
@@ -5289,7 +5284,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@plone/scripts@npm:3.10.7, @plone/scripts@npm:^3.3.2":
+"@plone/scripts@npm:3.10.7":
   version: 3.10.7
   resolution: "@plone/scripts@npm:3.10.7"
   dependencies:
@@ -11117,13 +11112,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:1.1.18":
-  version: 1.1.18
-  resolution: "brace-expansion@npm:1.1.18"
+"brace-expansion@npm:1.1.22":
+  version: 1.1.22
+  resolution: "brace-expansion@npm:1.1.22"
   dependencies:
     balanced-match: ^1.0.0
     concat-map: 0.0.1
-  checksum: aa84023a4118f9185b6f8c71ca3467c945878b141ba340261de209676442f81b08db5b7c7c119707cdecb7322fcfcdb71d8ffea55db9d1aad673d7c65469211f
+  checksum: 0874d31cf0ba49217a32528e5ef5310e11d02a240897151d2f111a3d68e1c85add6badddb421df99d8337c20b4dd79771cf37880a6987fcb743c6d486d963464
+  languageName: node
+  linkType: hard
+
+"brace-expansion@npm:2.1.8":
+  version: 2.1.8
+  resolution: "brace-expansion@npm:2.1.8"
+  dependencies:
+    balanced-match: ^1.0.0
+  checksum: a197cc5ec3fc468e523c2a0710cea6959caa26a2cc9f94b692f7faf057ef1e9d1de58dfb99bff6c6bed18a24493a741f8d5da63210430384a26f0b73daf3c746
   languageName: node
   linkType: hard
 
@@ -17608,7 +17612,7 @@ __metadata:
     "@loadable/component": 5.14.1
     "@loadable/server": 5.14.0
     "@loadable/webpack-plugin": 5.15.2
-    "@plone-collective/volto-authomatic": 3.1.1
+    "@plone-collective/volto-authomatic": 2.0.4
     "@plone/registry": 2.7.3
     "@plone/scripts": ^3.3.2
     "@plone/types": 1.6.1
@@ -24481,12 +24485,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:3.3.18":
-  version: 3.3.18
-  resolution: "nanoid@npm:3.3.18"
+"nanoid@npm:3.3.20":
+  version: 3.3.20
+  resolution: "nanoid@npm:3.3.20"
   bin:
     nanoid: bin/nanoid.cjs
-  checksum: db804317d337b41602666f23014e399d1263033d13a903955c246378256fd4e002519e87199ca40b19aff52274965ac7cc6e70c13a63e194e15c4664724602d3
+  checksum: e5061282c25412663f527abe382b3dc7165585f18b5edb7c6500a5f56d9570b1de8b26500c231ae5e28e299f20d3877f839268ed5c302f997b5627237a04dcf9
   languageName: node
   linkType: hard
 

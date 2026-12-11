@@ -42,11 +42,11 @@ jobs:
             --cap-drop ALL \
             --security-opt no-new-privileges \
             --network none \
-            -e HOME=/tmp \
-            -e TMPDIR=/tmp \
             fise-frontend:pr-test)
           trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
           test "$(docker exec "$CID" id -u)" = 1000
+          test "$(docker exec "$CID" sh -c 'printf %s "$HOME"')" = /tmp
+          test "$(docker exec "$CID" sh -c 'printf %s "$TMPDIR"')" = /tmp
           for i in $(seq 1 30); do
             if docker exec "$CID" node -e "fetch('http://127.0.0.1:3000/ok').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))" 2>/dev/null; then
               echo "Runtime /ok check passed"
