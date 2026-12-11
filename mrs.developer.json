@@ -20,6 +20,13 @@
     "develop": false,
     "path": "src"
   },
+  "volto-openlayers-map": {
+    "url": "git@github.com:eea/volto-openlayers-map.git",
+    "package": "@eeacms/volto-openlayers-map",
+    "branch": "develop",
+    "develop": false,
+    "path": "src"
+  },
   "volto-embed": {
     "url": "git@github.com:eea/volto-embed.git",
     "package": "@eeacms/volto-embed",
@@ -37,6 +44,27 @@
   "volto-tableau": {
     "url": "git@github.com:eea/volto-tableau.git",
     "package": "@eeacms/volto-tableau",
+    "branch": "develop",
+    "develop": false,
+    "path": "src"
+  },
+  "volto-globalsearch": {
+    "url": "git@github.com:eea/volto-globalsearch.git",
+    "package": "@eeacms/volto-globalsearch",
+    "branch": "develop",
+    "develop": false,
+    "path": "src"
+  },
+  "volto-searchlib": {
+    "url": "git@github.com:eea/volto-searchlib.git",
+    "package": "@eeacms/volto-searchlib",
+    "branch": "develop",
+    "develop": false,
+    "path": "src"
+  },
+  "volto-eea-chatbot": {
+    "url": "git@github.com:eea/volto-eea-chatbot.git",
+    "package": "@eeacms/volto-eea-chatbot",
     "branch": "develop",
     "develop": false,
     "path": "src"
