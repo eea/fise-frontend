@@ -31,12 +31,16 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
 
 WORKDIR /app/
 
-# Owned by root, so the app cannot change its own code.
-COPY --from=builder /app/package.json /app/package.json
-COPY --from=builder /app/node_modules /app/node_modules
-COPY --from=builder /app/build /app/build
+# Owned by root, so the app cannot change its own code. Without --chown,
+# COPY --from keeps the builder's node:node ownership of the files.
+COPY --chown=0:0 --from=builder /app/package.json /app/package.json
+COPY --chown=0:0 --from=builder /app/node_modules /app/node_modules
+COPY --chown=0:0 --from=builder /app/build /app/build
 
-ENV NODE_ENV=production
+# With a read-only root filesystem only /tmp is writable.
+ENV NODE_ENV=production \
+  HOME=/tmp \
+  TMPDIR=/tmp
 
 USER 1000:1000
 
