@@ -21,10 +21,6 @@
       "maxSize": "103kB"
     },
     {
-      "path": "build/public/static/js/react-sortable-tree.*.chunk.js",
-      "maxSize": "100kB"
-    },
-    {
       "path": "build/public/static/js/react-sortable-hoc.*.chunk.js",
       "maxSize": "10kB"
     },
