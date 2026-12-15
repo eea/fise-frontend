@@ -1,5 +1,6 @@
 # Folders
 .git
+**/.git
 .yarn/cache
 .storybook
 build
@@ -7,6 +8,7 @@ cache
 locales/*.json
 node_modules
 omelette
+src/addons
 
 # Files
 .env
@@ -21,5 +23,6 @@ omelette
 bootstrap
 cypress*.json
 docker-compose.yml
+Dockerfile
 Jenkinsfile
 start_.sh

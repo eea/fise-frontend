@@ -1,28 +1,53 @@
-const jsConfig = require('./jsconfig').compilerOptions;
-const path = require('path');
+const fs = require('fs');
+const { AddonRegistry } = require('@plone/registry/addon-registry');
+
 const projectRootPath = __dirname;
-const packageJson = require(path.join(projectRootPath, 'package.json'));
 
-const pathsConfig = jsConfig.paths;
 let voltoPath = './node_modules/@plone/volto';
-Object.keys(pathsConfig).forEach((pkg) => {
-  if (pkg === '@plone/volto') {
-    voltoPath = `./${jsConfig.baseUrl}/${pathsConfig[pkg][0]}`;
-  }
-});
 
-const AddonConfigurationRegistry = require(`${voltoPath}/addon-registry.js`);
-const reg = new AddonConfigurationRegistry(__dirname);
+let configFile;
+if (fs.existsSync(`${projectRootPath}/tsconfig.json`))
+  configFile = `${projectRootPath}/tsconfig.json`;
+else if (fs.existsSync(`${projectRootPath}/jsconfig.json`))
+  configFile = `${projectRootPath}/jsconfig.json`;
 
-// Extends ESlint configuration for adding the aliases to `src` directories in Volto addons
-const addonAliases = Object.keys(reg.packages).map((o) => [o, reg.packages[o].modulePath]);
+if (configFile) {
+  const jsConfig = require(configFile).compilerOptions;
+  const pathsConfig = jsConfig.paths;
+  if (pathsConfig['@plone/volto'])
+    voltoPath = `./${jsConfig.baseUrl}/${pathsConfig['@plone/volto'][0]}`;
+}
 
-module.exports = {
-  extends: `${projectRootPath}/node_modules/@plone/volto/.eslintrc`,
+const { registry } = AddonRegistry.init(projectRootPath);
+
+// Extends ESLint configuration for adding aliases to local Volto add-ons.
+const addonAliases = Object.keys(registry.packages).map((pkgName) => [
+  pkgName,
+  registry.packages[pkgName].modulePath,
+]);
+
+const addonExtenders = registry
+  .getEslintExtenders()
+  .map((modulePath) => require(modulePath));
+
+const defaultConfig = {
+  extends: `${voltoPath}/.eslintrc`,
+  ignorePatterns: [
+    'src/addons/**/node_modules',
+    'src/addons/**/cypress',
+    'src/addons/**/build',
+  ],
   settings: {
     'import/resolver': {
       alias: {
-        map: [['@plone/volto', '@plone/volto/src'], ...addonAliases, ['@package', `${__dirname}/src`], ['~', `${__dirname}/src`]],
+        map: [
+          ['@plone/volto', '@plone/volto/src'],
+          ['@plone/volto-slate', '@plone/volto-slate/src'],
+          ...addonAliases,
+          ['@package', `${projectRootPath}/src`],
+          ['@root', `${projectRootPath}/src`],
+          ['~', `${projectRootPath}/src`],
+        ],
         extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       },
       'babel-plugin-root-import': {
@@ -31,3 +56,8 @@ module.exports = {
     },
   },
 };
+
+module.exports = addonExtenders.reduce(
+  (config, extender) => extender.modify(config),
+  defaultConfig,
+);
