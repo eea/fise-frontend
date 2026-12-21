@@ -2537,21 +2537,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eeacms/volto-forest-policy@npm:3.0.3":
-  version: 3.0.3
-  resolution: "@eeacms/volto-forest-policy@npm:3.0.3"
+"@eeacms/volto-forest-policy@npm:3.0.4":
+  version: 3.0.4
+  resolution: "@eeacms/volto-forest-policy@npm:3.0.4"
   dependencies:
     "@eeacms/volto-datablocks": "*"
     "@eeacms/volto-eea-design-system": "*"
     "@eeacms/volto-eea-map": "*"
     "@eeacms/volto-eea-website-theme": "*"
     "@eeacms/volto-embed": "*"
-    "@eeacms/volto-globalsearch": 4.0.1
+    "@eeacms/volto-globalsearch": 5.0.0
     "@eeacms/volto-matomo": "*"
-    "@eeacms/volto-object-widget": 9.1.1
+    "@eeacms/volto-object-widget": 10.0.0
     "@eeacms/volto-openlayers-map": "*"
     "@eeacms/volto-plotlycharts": "*"
-    "@eeacms/volto-searchlib": 5.0.0
+    "@eeacms/volto-searchlib": 8.0.0
     "@elastic/react-search-ui": 1.20.2
     "@elastic/react-search-ui-views": 1.20.2
     "@elastic/search-ui": 1.21.2
@@ -2563,7 +2563,7 @@ __metadata:
     react-highlight-words: ^0.16.0
     react-image-gallery: 1.2.7
     react-lazy-load-image-component: ^1.5.0
-  checksum: e54d454bc6e9e346c8ba02bea35a0f9c130f3470cc5e1f677b8ed370f4f4ae36621c098b46fd96d216cbe971793fd0b8aeb3305345378000d80c8908d1bac545
+  checksum: d1a00a20233a8e13a41580e0a61759f3a553c4953f4e58098be3224a987d61417f0ad800d05f9a2d4f5bb21b9aba8961820728adf08118ae854c4dc19500b10d
   languageName: node
   linkType: hard
 
@@ -17598,7 +17598,7 @@ __metadata:
     "@eeacms/volto-eea-website-theme": 6.0.0
     "@eeacms/volto-embed": 12.0.0
     "@eeacms/volto-embed-content": 2.0.0
-    "@eeacms/volto-forest-policy": 3.0.3
+    "@eeacms/volto-forest-policy": 3.0.4
     "@eeacms/volto-globalsearch": 5.0.0
     "@eeacms/volto-middleware-vh": 3.0.0
     "@eeacms/volto-plotlycharts": 15.0.0
