@@ -2,7 +2,7 @@
   "name": "forest-frontend",
   "description": "Frontend component for the Forests website.",
   "license": "MIT",
-  "version": "5.5.0",
+  "version": "5.6.0",
   "private": true,
   "workspaces": [
     "src/addons/*"
@@ -46,7 +46,7 @@
     "@eeacms/volto-eea-chatbot": "5.0.0",
     "@eeacms/volto-searchlib": "8.0.0",
     "@eeacms/volto-tableau": "10.0.0",
-    "@eeacms/volto-forest-policy": "3.0.3",
+    "@eeacms/volto-forest-policy": "3.0.4",
     "@eeacms/volto-middleware-vh": "3.0.0",
     "@eeacms/countup": "4.0.3",
     "@eeacms/volto-anchors": "3.0.0",
@@ -96,7 +96,7 @@
     "@eeacms/volto-eea-website-theme": "6.0.0",
     "@eeacms/volto-embed": "12.0.0",
     "@eeacms/volto-embed-content": "2.0.0",
-    "@eeacms/volto-forest-policy": "3.0.3",
+    "@eeacms/volto-forest-policy": "3.0.4",
     "@eeacms/volto-globalsearch": "5.0.0",
     "@eeacms/volto-middleware-vh": "3.0.0",
     "@eeacms/volto-plotlycharts": "15.0.0",
